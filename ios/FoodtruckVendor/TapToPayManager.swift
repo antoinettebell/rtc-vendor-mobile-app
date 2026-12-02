@@ -320,6 +320,10 @@ import UIKit
         throw NSError(domain: "RTCTapToPay", code: 500, userInfo: [
           NSLocalizedDescriptionKey: "Device activation failed: \(safeDiagnosticText(info))"
         ])
+      case .pendingOfflineTransactions:
+        throw NSError(domain: "RTCTapToPay", code: 409, userInfo: [
+          NSLocalizedDescriptionKey: "Device activation cannot continue while offline transactions are pending. Contact RTC support."
+        ])
       @unknown default:
         throw NSError(domain: "RTCTapToPay", code: 500, userInfo: [
           NSLocalizedDescriptionKey: "Device activation returned an unknown result."
@@ -349,6 +353,10 @@ import UIKit
     case .error(let info):
       throw NSError(domain: "RTCTapToPay", code: 500, userInfo: [
         NSLocalizedDescriptionKey: "Device activation failed: \(info)"
+      ])
+    case .pendingOfflineTransactions:
+      throw NSError(domain: "RTCTapToPay", code: 409, userInfo: [
+        NSLocalizedDescriptionKey: "Device activation cannot continue while offline transactions are pending. Contact RTC support."
       ])
     @unknown default:
       throw NSError(domain: "RTCTapToPay", code: 500, userInfo: [
@@ -477,7 +485,7 @@ import UIKit
       preparedOnlineService = online
     }
     logStage("online_session_ready")
-    let parameters = ChargeParameters(amount: amount, currency: currency, customIdentifier: reference)
+    let parameters = try ChargeParameters(amount: amount, currency: currency, customIdentifier: reference)
     logStage("charge_started")
     let result = await online.startChargeTransaction(with: parameters)
 
@@ -517,19 +525,6 @@ import UIKit
         "provider": "CYBERSOURCE",
         "environment": environmentName,
         "reference": reference
-      ]
-      if let activatedDeviceId {
-        response["deviceId"] = activatedDeviceId
-      }
-      return response
-    case .offlineSuccess(let transaction):
-      logStage("charge_offline_succeeded", details: "transaction_id_present=\(!transaction.id.isEmpty)")
-      var response: [String: Any] = [
-        "transactionId": transaction.id,
-        "provider": "CYBERSOURCE",
-        "environment": environmentName,
-        "reference": reference,
-        "offline": true
       ]
       if let activatedDeviceId {
         response["deviceId"] = activatedDeviceId
