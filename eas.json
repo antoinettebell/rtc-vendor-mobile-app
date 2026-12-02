@@ -29,6 +29,7 @@
         "TAP_TO_PAY_CURRENCY": "USD"
       },
       "ios": {
+        "image": "macos-tahoe-26.6-xcode-27.2",
         "simulator": false,
         "buildConfiguration": "DevRelease"
       },
