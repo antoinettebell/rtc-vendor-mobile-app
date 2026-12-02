@@ -209,6 +209,11 @@ const AuthFoodTruckProfileScreen = ({ navigation, route }) => {
   );
   const { user, selectedPlan } = useSelector((state) => state.userReducer);
   const isOnboardingFlow = route?.params?.onboardingFlow === true;
+  const onboardingNextStep = getNextFoodVendorGuidedStep(
+    getEffectiveFoodVendorPlan({ user, selectedPlan }),
+    "PROFILE",
+    { includeTapToPay: Platform.OS === "ios" && isTapToPayReleased },
+  ) || "PAYMENT";
 
   const { checkAndRequestPermission: photosPermissionStatus } = usePermission(
     permission.photos
@@ -1374,7 +1379,11 @@ const AuthFoodTruckProfileScreen = ({ navigation, route }) => {
             <ActivityIndicator color={AppColor.white} />
           ) : (
             <Text style={styles.continueButtonText}>
-              {isOnboardingFlow ? "Next: Payment Details" : "Continue"}
+              {isOnboardingFlow
+                ? onboardingNextStep === "COMPLIANCE"
+                  ? "Next: Compliance"
+                  : "Next: Payment Details"
+                : "Continue"}
             </Text>
           )}
         </TouchableOpacity>
