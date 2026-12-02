@@ -64,7 +64,7 @@
         "API_URL": "https://api.rounddacornerapp.com",
         "API_PREFIX": "/api/v1",
         "APP_ENV": "production",
-        "EXPO_PUBLIC_TAP_TO_PAY_ENABLED": "false",
+        "EXPO_PUBLIC_TAP_TO_PAY_ENABLED": "true",
         "EXPO_PUBLIC_TAP_TO_PAY_ENV": "production"
       },
       "ios": {

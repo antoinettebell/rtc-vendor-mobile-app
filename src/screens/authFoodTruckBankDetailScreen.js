@@ -308,7 +308,7 @@ const AuthFoodTruckBankDetailScreen = ({ navigation, route }) => {
               const previousStep = getPreviousFoodVendorGuidedStep(
                 getEffectiveFoodVendorPlan({ user, selectedPlan }),
                 "PAYMENT",
-                { includeTapToPay: Platform.OS === "ios" && isTapToPayReleased },
+                { includeTapToPay: ["ios", "android"].includes(Platform.OS) && isTapToPayReleased },
               ) || "PROFILE";
               const previousRoute = previousStep === "TAP_TO_PAY"
                 ? "authTapToPaySetupScreen"

@@ -511,14 +511,14 @@ const UserProfileScreen = ({ navigation }) => {
                     if (!employeeTapToPayEligible) {
                       Alert.alert(
                         "Tap to Pay Not Authorized",
-                        "Tap to Pay on iPhone has not been authorized for your employee account. Please contact your vendor administrator.",
+                        "Tap to Pay has not been authorized for your employee account. Please contact your vendor administrator.",
                       );
                       return;
                     }
                     if (!employeeTapToPayTraining?.compliant) {
                       Alert.alert(
                         "Tap to Pay Training Required",
-                        "Complete the Tap to Pay on iPhone Training and acknowledgment in your employee profile before setting up this iPhone.",
+                        "Complete the Tap to Pay Training and acknowledgment in your employee profile before setting up this device.",
                         [
                           { text: "Cancel", style: "cancel" },
                           {
@@ -534,7 +534,7 @@ const UserProfileScreen = ({ navigation }) => {
                   style={[styles.setupTapToPayButton, !isTapToPayReleased && { opacity: 0.5 }]}
                 >
                   <Text style={styles.setupTapToPayButtonText}>
-                    {isTapToPayReleased ? "Set Up Tap to Pay on iPhone" : "Tap to Pay — Coming Soon"}
+                    {isTapToPayReleased ? "Set Up Tap to Pay" : "Tap to Pay — Coming Soon"}
                   </Text>
                 </TouchableOpacity>
               </View>

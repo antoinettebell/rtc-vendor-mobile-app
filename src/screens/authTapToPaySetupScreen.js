@@ -61,7 +61,7 @@ const AuthTapToPaySetupScreen = ({ navigation, route }) => {
   );
   const isReadyForSetup = isCompliant
     && (!isEmployeeSession || employeeTraining?.compliant === true);
-  const canActivate = Platform.OS === "ios"
+  const canActivate = ["ios", "android"].includes(Platform.OS)
     && tapToPayConfig.enabled
     && isReadyForSetup
     && !loadingCompliance

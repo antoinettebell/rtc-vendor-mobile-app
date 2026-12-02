@@ -163,7 +163,7 @@ const SplashScreen = () => {
         const guidedStep = getResumableFoodVendorGuidedStep(
           effectivePlan,
           vendorOnboardingStep,
-          { includeTapToPay: Platform.OS === "ios" && isTapToPayReleased },
+          { includeTapToPay: ["ios", "android"].includes(Platform.OS) && isTapToPayReleased },
         );
         if (guidedStep !== vendorOnboardingStep) dispatch(setVendorOnboardingStep(guidedStep));
         if (guidedStep === "PROFILE") {

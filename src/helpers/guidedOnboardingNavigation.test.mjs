@@ -27,7 +27,7 @@ assert.match(
 );
 assert.match(
   profileScreen,
-  /getNextFoodVendorGuidedStep\([\s\S]*"PROFILE"[\s\S]*includeTapToPay: Platform\.OS === "ios"/,
+  /getNextFoodVendorGuidedStep\([\s\S]*"PROFILE"[\s\S]*includeTapToPay: \["ios", "android"\]\.includes\(Platform\.OS\)/,
   "Profile must continue through the canonical guided-step sequence",
 );
 assert.match(

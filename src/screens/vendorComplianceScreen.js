@@ -997,7 +997,7 @@ const VendorComplianceScreen = ({ navigation, route }) => {
 
   const continueToPayment = ({ skip = false } = {}) => {
     const effectivePlan = getEffectiveFoodVendorPlan({ user });
-    const requiresTapToPaySetup = isTapToPayReleased && Platform.OS === "ios"
+    const requiresTapToPaySetup = isTapToPayReleased && ["ios", "android"].includes(Platform.OS)
       && isTapToPaySetupEligible(effectivePlan);
     if (!skip && missingOnboardingDocuments.length > 0) {
       Alert.alert(
@@ -1015,7 +1015,7 @@ const VendorComplianceScreen = ({ navigation, route }) => {
     ) {
       Alert.alert(
         "Compliance Required",
-        "This plan requires 100% compliance before Tap to Pay on iPhone can be activated. Complete review or choose a different plan.",
+        "This plan requires 100% compliance before Tap to Pay can be activated. Complete review or choose a different plan.",
       );
       return;
     }
@@ -1717,14 +1717,14 @@ const VendorComplianceScreen = ({ navigation, route }) => {
             <>
               <TouchableOpacity onPress={continueToPayment} style={styles.onboardingContinueButton}>
                 <Text style={styles.onboardingContinueButtonText}>
-                  {isTapToPayReleased && Platform.OS === "ios"
+                  {isTapToPayReleased && ["ios", "android"].includes(Platform.OS)
                     && isTapToPaySetupEligible(getEffectiveFoodVendorPlan({ user }))
                     ? "Next: Set Up Tap to Pay"
                     : "Next: Payment Details"}
                 </Text>
                 <Ionicons name="arrow-forward" size={18} color={AppColor.white} />
               </TouchableOpacity>
-              {isOnboardingFlow && (!isTapToPayReleased || Platform.OS !== "ios"
+              {isOnboardingFlow && (!isTapToPayReleased || !["ios", "android"].includes(Platform.OS)
                 || !isTapToPaySetupEligible(getEffectiveFoodVendorPlan({ user }))) ? (
                 <TouchableOpacity onPress={() => continueToPayment({ skip: true })} style={styles.onboardingSkipButton}>
                   <Text style={styles.onboardingSkipButtonText}>Skip</Text>

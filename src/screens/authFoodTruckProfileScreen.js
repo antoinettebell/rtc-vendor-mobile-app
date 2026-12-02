@@ -212,7 +212,7 @@ const AuthFoodTruckProfileScreen = ({ navigation, route }) => {
   const onboardingNextStep = getNextFoodVendorGuidedStep(
     getEffectiveFoodVendorPlan({ user, selectedPlan }),
     "PROFILE",
-    { includeTapToPay: Platform.OS === "ios" && isTapToPayReleased },
+    { includeTapToPay: ["ios", "android"].includes(Platform.OS) && isTapToPayReleased },
   ) || "PAYMENT";
 
   const { checkAndRequestPermission: photosPermissionStatus } = usePermission(
@@ -667,7 +667,7 @@ const AuthFoodTruckProfileScreen = ({ navigation, route }) => {
           const nextStep = getNextFoodVendorGuidedStep(
             getEffectiveFoodVendorPlan({ user: { ...user, foodTruck: updatedFoodTruck }, selectedPlan }),
             "PROFILE",
-            { includeTapToPay: Platform.OS === "ios" && isTapToPayReleased },
+            { includeTapToPay: ["ios", "android"].includes(Platform.OS) && isTapToPayReleased },
           ) || "PAYMENT";
           dispatch(setVendorOnboardingStep(nextStep));
           navigation.reset({

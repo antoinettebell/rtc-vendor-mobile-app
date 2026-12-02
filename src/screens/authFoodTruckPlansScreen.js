@@ -192,7 +192,7 @@ const AuthFoodTruckPlansScreen = ({ navigation, route }) => {
           dispatch(setUser(refreshed.data.user));
         }
         const requiresTapToPayCompliance =
-          Platform.OS === "ios" && isTapToPaySetupEligible(temp_plan);
+          ["ios", "android"].includes(Platform.OS) && isTapToPaySetupEligible(temp_plan);
         const nextStep = requiresTapToPayCompliance ? "COMPLIANCE" : "PAYMENT";
         dispatch(setVendorOnboardingStep(nextStep));
         navigation.reset({

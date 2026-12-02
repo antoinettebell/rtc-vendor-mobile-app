@@ -916,13 +916,13 @@ const ProfileMenuScreen = ({ navigation }) => {
             onPress={handleHelpSupportPress}
           />
           <HR />
-          {Platform.OS === "ios" && tapToPayConfig.enabled ? (
+          {["ios", "android"].includes(Platform.OS) && tapToPayConfig.enabled ? (
             <>
               {tapToPayPlanEligible ? (
                 <>
                   <ItemComponent
                     rightIcon
-                    label={isTapToPayReleased ? "Set Up Tap to Pay on iPhone" : "Tap to Pay — Coming Soon"}
+                    label={isTapToPayReleased ? "Set Up Tap to Pay" : "Tap to Pay — Coming Soon"}
                     imageUri={PROFILE_MENU_IMAGES.helpSupportTC}
                     disabled={!isTapToPayReleased}
                     onPress={isTapToPayReleased ? () => navigation.navigate("authTapToPaySetupScreen") : undefined}
@@ -930,13 +930,13 @@ const ProfileMenuScreen = ({ navigation }) => {
                   <HR />
                 </>
               ) : null}
-              <ItemComponent
+              {Platform.OS === "ios" ? <ItemComponent
                 rightIcon
                 label="How to Accept Tap to Pay on iPhone"
                 imageUri={PROFILE_MENU_IMAGES.helpSupportTC}
                 onPress={handleTapToPayEducationPress}
-              />
-              <HR />
+              /> : null}
+              {Platform.OS === "ios" ? <HR /> : null}
             </>
           ) : null}
           <ItemComponent

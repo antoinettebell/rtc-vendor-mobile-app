@@ -239,7 +239,7 @@ const SignInScreen = ({ navigation, route }) => {
               getResumableFoodVendorGuidedStep(
                 effectivePlan,
                 vendorOnboardingStep,
-                { includeTapToPay: Platform.OS === "ios" && isTapToPayReleased },
+                { includeTapToPay: ["ios", "android"].includes(Platform.OS) && isTapToPayReleased },
               )
             ));
           }
