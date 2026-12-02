@@ -910,7 +910,7 @@
 			repositoryURL = "https://github.com/visa/acceptance-devices-ios-sdk";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.7.0;
+				minimumVersion = 3.9.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

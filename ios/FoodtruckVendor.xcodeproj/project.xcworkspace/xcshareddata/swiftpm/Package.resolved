@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/visa/acceptance-devices-ios-sdk",
       "state" : {
-        "revision" : "a5b9f73f8953b76a2e0951e2cdf4f2f71b0eda8a",
-        "version" : "3.7.0"
+        "revision" : "2771464f2ae600f49213f0f4638910db94df9904",
+        "version" : "3.9.1"
       }
     },
     {
