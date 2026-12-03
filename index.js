@@ -2,7 +2,7 @@
  * @format
  */
 
-import { AppRegistry, LogBox } from "react-native";
+import { AppRegistry, LogBox, Platform } from "react-native";
 import React, { useEffect } from "react";
 import App from "./App";
 import { Provider } from "react-redux";
@@ -32,6 +32,15 @@ const processOnNotification = async (notification) => {
 const setupNotificationListeners = () => {
   try {
     const messaging = getMessaging();
+    // Handle a notification that launched the app as well as one opened while
+    // the app was already running. Notifee owns the initial event on Android.
+    Promise.all([
+      messaging.getInitialNotification(),
+      Platform.OS === "android" ? notifee.getInitialNotification() : Promise.resolve(null),
+    ]).then(([remote, local]) => {
+      const initial = local?.notification || remote;
+      if (initial) setTimeout(() => processOnNotification(initial), 1000);
+    }).catch((error) => console.log("Initial notification error => ", error));
     const unsubscribeMessage = messaging.onMessage(async (notification) => {
       console.log("Forground Remote-Message => ", notification);
       await onDisplayNotification(notification);

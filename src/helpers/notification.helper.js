@@ -1,4 +1,4 @@
-import { PermissionsAndroid, Platform } from "react-native";
+import { Alert, PermissionsAndroid, Platform } from "react-native";
 import { getInstallations, getId } from "@react-native-firebase/installations";
 import {
   getMessaging,
@@ -189,6 +189,16 @@ export const handleNotificationAction = async (
 
   if (!notification?.data) return;
   const notificationData = notification.data;
+
+  if (userInitiated && ["ADMIN_BROADCAST", "TAP_TO_PAY_PAYMENT_REVIEW_REQUIRED"].includes(notificationData.activityType)) {
+    const title = notification.notification?.title || notification.title || "Notification";
+    const body = notification.notification?.body || notification.body ||
+      (notificationData.activityType === "TAP_TO_PAY_PAYMENT_REVIEW_REQUIRED"
+        ? `Order #${notificationData.orderNumber || ""} may have been approved, but RDC could not finish the order. Do not charge the customer again. Contact support.`
+        : "Open the notification bell to read this message.");
+    Alert.alert(title, body);
+    return;
+  }
 
   const marketplaceNotification = normalizeMarketplacePushNotification(
     notificationData,

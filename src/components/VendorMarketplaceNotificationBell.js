@@ -152,6 +152,10 @@ const VendorMarketplaceNotificationBell = ({ navigation, onOpenNotification }) =
 
   const open = (item) => {
     setVisible(false);
+    if (["ADMIN_BROADCAST", "TAP_TO_PAY_PAYMENT_REVIEW_REQUIRED"].includes(item.type)) {
+      setTimeout(() => Alert.alert(item.title, item.subtitle), 350);
+      return;
+    }
     if (item.type === "OPERATIONAL_COMPLIANCE") {
       navigation.navigate("operationalFormScreen", {
         type: item.form_type,

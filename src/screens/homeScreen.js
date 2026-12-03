@@ -925,6 +925,11 @@ const HomeScreen = ({ navigation }) => {
   const openNotificationRow = async (item) => {
     setNotificationsVisible(false);
 
+    if (["ADMIN_BROADCAST", "TAP_TO_PAY_PAYMENT_REVIEW_REQUIRED"].includes(item.type)) {
+      setTimeout(() => Alert.alert(item.title, item.subtitle), 350);
+      return;
+    }
+
     if (item.type === "ORDER") {
       navigation.navigate("orderDetailsScreen", { orderId: item.orderId });
       return;
