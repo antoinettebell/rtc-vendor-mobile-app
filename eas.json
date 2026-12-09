@@ -12,6 +12,7 @@
         "buildConfiguration": "Debug"
       },
       "android": {
+        "image": "ubuntu-26.04-jdk-17-ndk-r27b-sdk-57",
         "buildType": "app-bundle",
         "gradleCommand": ":app:assembleDebug"
       }
@@ -34,6 +35,7 @@
         "buildConfiguration": "DevRelease"
       },
       "android": {
+        "image": "ubuntu-26.04-jdk-17-ndk-r27b-sdk-57",
         "buildType": "apk"
       }
     },
@@ -56,6 +58,7 @@
         "buildConfiguration": "Release"
       },
       "android": {
+        "image": "ubuntu-26.04-jdk-17-ndk-r27b-sdk-57",
         "buildType": "app-bundle"
       }
     },
@@ -74,6 +77,7 @@
         "buildConfiguration": "Release"
       },
       "android": {
+        "image": "ubuntu-26.04-jdk-17-ndk-r27b-sdk-57",
         "buildType": "app-bundle",
         "gradleCommand": ":app:bundleLiveGoogleRelease -PnewArchEnabled=true"
       }
