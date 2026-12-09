@@ -104,7 +104,7 @@ def tapToPayBuildValue = { String key ->
     (System.getenv(key) ?: tapToPayProperties.getProperty(key) ?: iosTapToPayValues[key] ?: "").trim()
 }
 def asBuildConfigString = { String value ->
-    "\"${value.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+    groovy.json.JsonOutput.toJson(value)
 }
 def cybersourceTapToPayMerchantId = tapToPayBuildValue("CYBERSOURCE_TTP_MERCHANT_ID")
 def cybersourceTapToPayAcceptanceDeviceSecret = tapToPayBuildValue("CYBERSOURCE_TTP_ACCEPTANCE_DEVICE_SECRET")
