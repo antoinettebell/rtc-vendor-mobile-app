@@ -320,6 +320,10 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
     Linking.openURL("tel:8004107053");
   };
 
+  const freeCheckout = payment?.payment_type === "VENDOR_EVENT_FEE"
+    && payment?.total_amount != null
+    && payment?.total_amount !== ""
+    && Number(payment.total_amount) === 0;
   const paid = payment?.payment_status === "PAID";
   const processing = payment?.payment_status === "PROCESSING";
   const isFinalEventPayment = payment?.payment_type === "FINAL_EVENT_PAYMENT";
@@ -495,6 +499,26 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
     );
   };
 
+  const completeFreeCheckout = async () => {
+    if (!freeCheckout || !payment?.payment_id || paymentLoading) return;
+    setPaymentLoading("free");
+    try {
+      const response = await checkoutMarketplacePayment_API({
+        payment_id: payment.payment_id,
+        payload: { payment_method: "FREE", expected_total: 0 },
+      });
+      if (!response?.success) throw new Error(response?.message || "Unable to confirm free registration.");
+      setPayment(response.data?.marketplacePayment);
+      Alert.alert("Registration Confirmed", "Your free event registration is confirmed.", [
+        { text: "OK", onPress: returnAfterPayment },
+      ]);
+    } catch (error) {
+      Alert.alert("Free Registration", error?.message || "Unable to confirm free registration.");
+    } finally {
+      setPaymentLoading(null);
+    }
+  };
+
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <StatusBarManager />
@@ -534,7 +558,9 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
           </Text>
           <Text style={styles.meta}>Status: {payment?.payment_status || "PENDING"}</Text>
           <Text style={styles.meta}>
-            {isFinalEventPayment
+            {freeCheckout
+              ? "Confirm your free registration to participate in this event."
+              : isFinalEventPayment
               ? "Use Tap to Pay or Cash to complete this final event payment."
               : "Use Apple Pay or Google Pay to complete this marketplace payment, or call RTC for help."}
           </Text>
@@ -568,7 +594,11 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
 
         {!paid && !processing ? (
           <>
-            {tapToPayOptionAvailable ? (
+            {freeCheckout ? (
+              <TouchableOpacity activeOpacity={0.7} style={styles.button} disabled={!!paymentLoading} onPress={completeFreeCheckout}>
+                <Text style={styles.buttonText}>{paymentLoading === "free" ? "Confirming..." : "Complete Free Registration"}</Text>
+              </TouchableOpacity>
+            ) : tapToPayOptionAvailable ? (
               <TouchableOpacity
                 activeOpacity={0.7}
                 style={[styles.button, !isTapToPayReleased && { opacity: 0.5 }]}
@@ -593,7 +623,7 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
               </TouchableOpacity>
             ) : null}
 
-            {canUseCash ? (
+            {!freeCheckout && canUseCash ? (
               <TouchableOpacity
                 activeOpacity={0.7}
                 style={[styles.secondaryButton, { marginTop: 12 }]}
@@ -608,14 +638,14 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
               </TouchableOpacity>
             ) : null}
 
-            {!isFinalEventPayment && Platform.OS === "ios" ? (
+            {!freeCheckout && !isFinalEventPayment && Platform.OS === "ios" ? (
               <ApplePayButton
                 buttonType="checkout"
                 disabled={!!paymentLoading}
                 onPress={() => payWithWallet("applePay")}
                 style={[styles.button, canUseTapToPay && { marginTop: 12 }]}
               />
-            ) : !isFinalEventPayment ? (
+            ) : !freeCheckout && !isFinalEventPayment ? (
               <NativeGooglePayButton
                 allowedPaymentMethods={GOOGLE_PAY_ALLOWED_PAYMENT_METHODS}
                 disabled={!!paymentLoading}
@@ -624,7 +654,7 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
               />
             ) : null}
 
-            {!isFinalEventPayment ? (
+            {!freeCheckout && !isFinalEventPayment ? (
               <TouchableOpacity
                 activeOpacity={0.7}
                 style={[styles.secondaryButton, { marginTop: 12 }]}
