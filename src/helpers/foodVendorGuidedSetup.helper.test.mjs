@@ -18,6 +18,18 @@ const tapToPayPlan = {
     walkUpPosPaymentMethods: ["CASH", "TAP_TO_PAY"],
   },
 };
+const basicTapToPayPlan = {
+  slug: "SUB_BASIC",
+  capabilities: { walkUpPos: true, employeeWalkUpPos: false, tapToPay: true, walkUpPosPaymentMethods: ["CASH", "TAP_TO_PAY"] },
+};
+const platinumTapToPayPlan = {
+  slug: "SUB_PLATINUM",
+  capabilities: { employeeWalkUpPos: true, tapToPay: true, walkUpPosPaymentMethods: ["CASH", "TAP_TO_PAY"] },
+};
+assert.deepEqual(helper.getFoodVendorGuidedSteps(basicTapToPayPlan, { includeTapToPay: true }),
+  ["PROFILE", "COMPLIANCE", "TAP_TO_PAY", "PAYMENT", "MENU"]);
+assert.deepEqual(helper.getFoodVendorGuidedSteps(platinumTapToPayPlan, { includeTapToPay: true }),
+  ["PROFILE", "COMPLIANCE", "TAP_TO_PAY", "PAYMENT", "EMPLOYEES", "MENU"]);
 assert.deepEqual(
   helper.getFoodVendorGuidedSteps(tapToPayPlan, { includeTapToPay: true }),
   ["PROFILE", "COMPLIANCE", "TAP_TO_PAY", "PAYMENT", "EMPLOYEES", "MENU"],

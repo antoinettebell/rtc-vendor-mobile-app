@@ -192,7 +192,7 @@ export const startTapToPaySale = async ({
 
   if (!tapToPayConfig.enabled && !tapToPayConfig.mockMode) {
     throw new Error(
-      "Tap to Pay is included with Elite, but it is not enabled in this app build. Install the Tap to Pay-enabled build or contact RTC support."
+      "Tap to Pay is not enabled in this app build. Install the Tap to Pay-enabled build or contact RTC support."
     );
   }
   if (tapToPayConfig.mockMode) {

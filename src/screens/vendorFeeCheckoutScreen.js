@@ -133,7 +133,7 @@ const VendorFeeCheckoutScreen = ({ navigation, route }) => {
             value={formatMoney(amounts.vendorFee)}
           />
           <SummaryRow
-            label="RTC Event Processing Fee (2%)"
+            label="Platform & Service Fee (2%)"
             value={formatMoney(amounts.rtcEventProcessingFee)}
           />
           <SummaryRow

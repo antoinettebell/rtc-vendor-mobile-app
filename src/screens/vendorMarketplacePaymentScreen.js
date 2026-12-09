@@ -516,13 +516,18 @@ const VendorMarketplacePaymentScreen = ({ navigation, route }) => {
               </Text>
               {Number(payment?.fee_amount || 0) > 0 ? (
                 <Text style={styles.meta}>
-                  POS fee ({(Number(payment?.fee_rate || 0) * 100).toFixed(1)}%): {formatMoney(payment.fee_amount)}
+                  Platform & Service Fee ({(Number(payment?.fee_rate || 0) * 100).toFixed(1)}%): {formatMoney(payment.fee_amount)}
                 </Text>
               ) : null}
               <Text style={styles.meta}>
                 Tip: {formatMoney(payment?.tip_amount || 0)}
               </Text>
             </>
+          ) : null}
+          {payment?.payment_type === "VENDOR_EVENT_FEE" && Number(payment?.fee_amount || 0) > 0 ? (
+            <Text style={styles.meta}>
+              Platform & Service Fee ({(Number(payment?.fee_rate || 0) * 100).toFixed(1)}%): {formatMoney(payment.fee_amount)}
+            </Text>
           ) : null}
           <Text style={styles.meta}>
             Type: {payment?.payment_type?.replaceAll("_", " ") || "Vendor Event Fee"}

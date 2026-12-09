@@ -473,16 +473,18 @@ const VendorPosCheckoutScreen = ({ navigation, route }) => {
           0;
         setTaxAmount(nextTax);
 
-        const cashValidation = await validatePosOrder_API({
-          ...basePayload,
-          taxAmount: nextTax,
-          tax: nextTax,
-          tipsAmount: tipAmount,
-          paymentMethod: "CASH",
-        });
+        if (walkUpAccess.cash) {
+          const cashValidation = await validatePosOrder_API({
+            ...basePayload,
+            taxAmount: nextTax,
+            tax: nextTax,
+            tipsAmount: tipAmount,
+            paymentMethod: "CASH",
+          });
 
-        if (cashValidation?.success && cashValidation?.data?.order) {
-          setCashOrder(cashValidation.data.order);
+          if (cashValidation?.success && cashValidation?.data?.order) {
+            setCashOrder(cashValidation.data.order);
+          }
         }
 
         if (canUseTapToPay) {
@@ -535,6 +537,7 @@ const VendorPosCheckoutScreen = ({ navigation, route }) => {
     order.subtotal,
     tipAmount,
     walkUpAccess.allowed,
+    walkUpAccess.cash,
   ]);
 
   const createOrder = async (paymentFields) => {
@@ -641,7 +644,7 @@ const VendorPosCheckoutScreen = ({ navigation, route }) => {
           : !isTapToPayCompliant
           ? "Please complete your compliance paperwork to receive Tap to Pay services."
           : !vendorCanUseTapToPay && isEmployeeSession
-          ? "Tap to Pay is only available to employees on the Elite plan."
+          ? "Tap to Pay is available to employees on Platinum and Elite plans."
           : !vendorCanUseTapToPay
             ? "Tap to Pay is not available for your current vendor plan."
             : "Tap to Pay is not enabled in this build or this device is not ready.",
@@ -945,7 +948,7 @@ const VendorPosCheckoutScreen = ({ navigation, route }) => {
                 />
                 {tapToPayOptionAvailable ? (
                   <SummaryRow
-                    label="Payment Processing Fee"
+                    label="Platform & Service Fee"
                     value={`$${toAmount(tapSummary.paymentProcessingFee)}`}
                   />
                 ) : null}
@@ -1039,7 +1042,7 @@ const VendorPosCheckoutScreen = ({ navigation, route }) => {
             </TouchableOpacity>
           ) : null}
 
-          <TouchableOpacity
+          {walkUpAccess.cash ? <TouchableOpacity
             style={[
               styles.paymentButton,
               styles.cashPaymentButton,
@@ -1054,9 +1057,9 @@ const VendorPosCheckoutScreen = ({ navigation, route }) => {
                 : `Check Out $${toAmount(summary.total)}`}
             </Text>
             <Text style={[styles.paymentButtonSubText, styles.cashPaymentButtonSubText]}>
-              No payment processing fee or gateway call
+              No Platform & Service Fee or gateway call
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> : null}
         </ScrollView>
       )}
     </View>

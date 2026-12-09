@@ -781,7 +781,7 @@ const VendorMarketplaceAwardedEventDetailsScreen = ({ navigation, route }) => {
             <DetailRow label="Event Name" value={event?.event_name} />
             <DetailRow label="Vendor Fee" value={formatMoney(vendorFee)} />
             <DetailRow
-              label="RTC Event Processing Fee (2%)"
+              label="Platform & Service Fee (2%)"
               value={formatMoney(
                 record.rtcEventProcessingFee ||
                   record.rtc_event_processing_fee ||

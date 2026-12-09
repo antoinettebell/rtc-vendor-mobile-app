@@ -81,6 +81,14 @@
   },
   "submit": {
     "testflight": {},
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6748914603",
+        "bundleIdentifier": "com.ea.rtcvendor"
+      },
+      "android": {
+        "applicationId": "com.ea.rtcvendor"
+      }
+    }
   }
 }
