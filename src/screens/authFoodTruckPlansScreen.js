@@ -309,11 +309,17 @@ const AuthFoodTruckPlansScreen = ({ navigation, route }) => {
     return planSlug === "SUB_ELITE" && /qr ordering/i.test(benefitText);
   };
 
-  const getVisibleBenefits = (plan) =>
-    (plan?.details || []).filter(
+  const getVisibleBenefits = (plan) => {
+    const benefits = (plan?.details || []).filter(
       (benefit) =>
         !isUnavailableBenefit(benefit) && !isRemovedBenefit(plan, benefit),
     );
+    if (String(plan?.slug || "").toUpperCase() === "SUB_MARKETPLACE_VENDOR" &&
+        !benefits.some((benefit) => /payout/i.test(String(benefit)))) {
+      benefits.push("3-day payouts");
+    }
+    return benefits;
+  };
 
   const getPlanDescription = (plan) => {
     switch (String(plan?.slug || "").toUpperCase()) {
@@ -429,7 +435,7 @@ const AuthFoodTruckPlansScreen = ({ navigation, route }) => {
             <Text style={styles.planRate}>{item.rate}%</Text>
             <Text style={styles.planRateLabel}>
               {String(item.rateType || "").toUpperCase() === "AWARD_CHECKOUT"
-                ? "award checkout fee"
+                ? "per sale fee"
                 : "per sale"}
             </Text>
           </View>
