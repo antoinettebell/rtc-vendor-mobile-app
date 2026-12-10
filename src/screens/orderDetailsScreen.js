@@ -449,9 +449,12 @@ const OrderDetailsScreen = ({ navigation, route }) => {
     ? canEmployeeRejectOrder(orderData)
     : !isWalkUpOrder || canRefundPosOrder;
   const canShowRightAction =
-    employeeOrderView
-      ? !!nextOrderStatus
-      : !isWalkUpOrder || nextOrderStatus !== orderStatusStrings.accepted;
+    !!nextOrderStatus &&
+    !!orderNextStatusNames[nextOrderStatus] &&
+    !orderIsTerminal &&
+    (employeeOrderView ||
+      !isWalkUpOrder ||
+      nextOrderStatus !== orderStatusStrings.accepted);
   const showOrderActions =
     canRefundPosOrder ||
     (!!nextOrderStatus &&
