@@ -69,6 +69,10 @@ export default function EventVendorGeneralPurchaseScreen({ navigation }) {
       });
       prepared = response?.data?.purchase;
       if (!prepared?.id || !prepared?.reference) throw new Error("General Purchase could not be prepared.");
+      if (Math.round(Number(prepared.total) * 100) !== Math.round(totals.total * 100) ||
+          Math.round(Number(prepared.platform_service_fee) * 100) !== Math.round(totals.platformServiceFee * 100)) {
+        throw new Error("The checkout amount could not be confirmed. Please refresh and try again.");
+      }
       const payment = await startTapToPaySale({
         amount: Number(prepared.total).toFixed(2),
         currency: "USD",
@@ -138,7 +142,7 @@ export default function EventVendorGeneralPurchaseScreen({ navigation }) {
         <View style={s.taxLabelRow}><Text style={s.label}>Tax Rate %</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel="Sales tax information" onPress={() => Alert.alert("Tax Rate %", GENERAL_PURCHASE_TAX_INFORMATION)}><Ionicons name="information-circle-outline" size={20} color={AppColor.primary} /></TouchableOpacity></View><TextInput style={s.input} value={taxRate} onChangeText={(value) => setTaxRate(value.replace(/[^0-9.]/g, ""))} keyboardType="decimal-pad" placeholder="0" />
         <Text style={s.note}>Enter the sales-tax rate that applies to this purchase. Maximum 25%.</Text>
         <Text style={s.label}>Customer Mobile Number (Optional)</Text><TextInput style={s.input} value={customerPhone} onChangeText={setCustomerPhone} keyboardType="phone-pad" placeholder="For an SMS receipt" />
-        <View style={s.summary}><View style={s.rowBetween}><Text>Subtotal</Text><Text>{currency(totals.subtotal)}</Text></View><View style={s.rowBetween}><Text>Sales Tax Amount</Text><Text>{currency(totals.taxAmount)}</Text></View><View style={[s.rowBetween, s.totalRow]}><Text style={s.total}>Final Amount Due</Text><Text style={s.total}>{currency(totals.total)}</Text></View></View>
+        <View style={s.summary}><View style={s.rowBetween}><Text>Subtotal</Text><Text>{currency(totals.subtotal)}</Text></View><View style={s.rowBetween}><Text>Platform &amp; Service Fee (3.5%)</Text><Text>{currency(totals.platformServiceFee)}</Text></View><View style={s.rowBetween}><Text>Sales Tax Amount</Text><Text>{currency(totals.taxAmount)}</Text></View><View style={[s.rowBetween, s.totalRow]}><Text style={s.total}>Final Amount Due</Text><Text style={s.total}>{currency(totals.total)}</Text></View></View>
         <TouchableOpacity
           style={[s.primary, (!isTapToPayReleased || processing) && s.disabled]}
           onPress={isTapToPayReleased ? checkout : undefined}

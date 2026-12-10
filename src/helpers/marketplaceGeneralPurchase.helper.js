@@ -32,7 +32,8 @@ export const calculateGeneralPurchase = (items = [], taxRate = 0) => {
   const subtotal = toGeneralPurchaseMoney(normalizedItems.reduce((sum, item) => sum + item.lineTotal, 0));
   const normalizedTaxRate = Math.min(MAX_GENERAL_PURCHASE_TAX_RATE, Math.max(0, Number(taxRate) || 0));
   const taxAmount = toGeneralPurchaseMoney(subtotal * normalizedTaxRate / 100);
-  return { items: normalizedItems, subtotal, taxRate: normalizedTaxRate, taxAmount, total: toGeneralPurchaseMoney(subtotal + taxAmount) };
+  const platformServiceFee = Math.round(Math.round(subtotal * 100) * 0.035) / 100;
+  return { items: normalizedItems, subtotal, taxRate: normalizedTaxRate, taxAmount, platformServiceFee, total: toGeneralPurchaseMoney(subtotal + taxAmount + platformServiceFee) };
 };
 
 export const validateGeneralPurchase = ({ items, taxRate }) => {
