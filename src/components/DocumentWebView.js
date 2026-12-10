@@ -25,6 +25,7 @@ export default function DocumentWebView({ html }) {
       style={{ flex: 1 }}
       showsVerticalScrollIndicator={false}
       injectedJavaScript={Platform.OS === "ios" ? restoreEmptyDocument : undefined}
+      onMessage={Platform.OS === "ios" ? () => {} : undefined}
     />
   );
 }
