@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ActivityIndicator, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconButton } from "react-native-paper";
-import { WebView } from "react-native-webview";
+import DocumentWebView from "../components/DocumentWebView";
 import { agreement_API, privacyPolicy_API } from "../api/authAPI";
 import { AppColor, Mulish700 } from "../utils/theme";
 import StatusBarManager from "../components/StatusBarManager";
@@ -18,11 +18,10 @@ const AgreementScreen = ({ navigation }) => {
     try {
       const response = await agreement_API();
       if (response?.success && response?.data) {
-        console.log("Response => ", response);
         setHtmlContent(response.data.agreement);
       }
     } catch (error) {
-      console.log("error => ", error);
+      console.warn("Unable to load document", error?.status || error?.statusCode || error?.response?.status || "request failed");
     } finally {
       setLoading(false);
     }
@@ -78,12 +77,7 @@ const AgreementScreen = ({ navigation }) => {
           <ActivityIndicator color={AppColor.primary} size="large" />
         </View>
       ) : (
-        <WebView
-          originWhitelist={["*"]}
-          source={{ html: htmlTemplate }}
-          style={{ flex: 1 }}
-          showsVerticalScrollIndicator={false}
-        />
+        <DocumentWebView html={htmlTemplate} />
       )}
     </View>
   );
